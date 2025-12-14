@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5001:5000"  # Porta externa 5001 para não conflitar com seu Mac
+    volumes:
+      - ./app/artifacts:/app/artifacts
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      # Mapeia as configurações de Datasource e Dashboard
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      # Mapeia o JSON do dashboard em si
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    depends_on:
+      - prometheus

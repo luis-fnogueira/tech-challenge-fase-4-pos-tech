@@ -1,0 +1,9 @@
+flask
+prometheus-flask-exporter
+tensorflow
+numpy
+pandas
+yfinance
+joblib
+scikit-learn
+prometheus-client
